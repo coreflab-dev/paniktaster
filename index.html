@@ -13,10 +13,7 @@
       color: #1e293b;
       padding: 16px;
     }
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .container { max-width: 680px; margin: 0 auto; }
     .header {
       display: flex;
       align-items: center;
@@ -27,17 +24,8 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       margin-bottom: 16px;
     }
-    .header a {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-    }
-    .header img {
-      height: 40px;
-      width: auto;
-      border-radius: 8px;
-      display: block;
-    }
+    .header a { display: inline-flex; align-items: center; text-decoration: none; }
+    .header img { height: 40px; width: auto; border-radius: 8px; display: block; }
     .card {
       background: #ffffff;
       padding: 18px;
@@ -45,21 +33,13 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.06);
       margin-bottom: 16px;
     }
-    h2 {
-      margin: 0 0 14px 0;
-      font-size: 1.15rem;
-    }
+    h2 { margin: 0 0 14px 0; font-size: 1.15rem; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
     input {
       width: 100%;
       padding: 10px;
@@ -85,10 +65,7 @@
       margin-bottom: 10px;
       background: #f8fafc;
     }
-    .user-title {
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    .user-title { font-weight: 700; margin-bottom: 6px; }
     .link-box {
       width: 100%;
       padding: 8px;
@@ -98,11 +75,7 @@
       font-size: 0.9rem;
       margin-bottom: 8px;
     }
-    .row-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-sm {
       padding: 7px 12px;
       border: none;
@@ -154,9 +127,9 @@
   </div>
 
   <script>
-    // Zamijeni svojim stvarnim /exec URL-om iz Google Apps Script-a
-    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbzBLjkocR3kc_Q-Ci48fxLzHc0-s24e74NhAbzjgs54jklbFmYr88oi92qUukqSNvJTkQ/exec";
-    const STORAGE_KEY = "admin_panic_users_v1";
+    // ZAMIJENI SVOJIM NOVIM /exec LINKOM IZ APPS SCRIPT-A:
+    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbwC4ptLb4wE1CHm1Ao-uZSdDROIXHcFeR7dUmH5Y24io4wjcRBQqdyEktSQ6EApmSv3CQ/exec";
+    const STORAGE_KEY = "admin_panic_users_v2";
 
     const kodInput = document.getElementById("kodInput");
     const imeInput = document.getElementById("imeInput");
@@ -166,11 +139,8 @@
     const listEl = document.getElementById("listEl");
 
     function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch (e) { return []; }
     }
 
     function saveUsers(users) {
@@ -187,9 +157,8 @@
 
       const query = params.toString();
       if (!query) return cleanBase;
-
-      const separator = cleanBase.includes("?") ? "&" : "?";
-      return `${cleanBase}${separator}${query}`;
+      const sep = cleanBase.includes("?") ? "&" : "?";
+      return `${cleanBase}${sep}${query}`;
     }
 
     function renderList() {
@@ -226,8 +195,7 @@
       listEl.querySelectorAll("[data-del]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const i = Number(btn.getAttribute("data-del"));
-          const updated = getUsers().filter((_, index) => index !== i);
-          saveUsers(updated);
+          saveUsers(getUsers().filter((_, index) => index !== i));
           renderList();
         });
       });
