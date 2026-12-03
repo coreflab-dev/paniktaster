@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Korisnici Panik Tastera</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+      padding: 16px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .header img {
+      height: 40px;
+      width: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .card {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.15rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .btn-save {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .user-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .user-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .link-box {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy { background: #2563eb; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="https://coreflab-dev.github.io/coreflowlab/" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/6RKCBX1q/sl.jpg" alt="CoreFlow Lab Logo" />
+      </a>
+      <strong>Admin - Korisnici</strong>
+    </header>
+
+    <div class="card">
+      <h2>Dodaj korisnika i generiši link</h2>
+      <div class="grid">
+        <div>
+          <label for="kodInput">Kod korisnika</label>
+          <input id="kodInput" type="text" placeholder="npr. 101" />
+        </div>
+        <div>
+          <label for="imeInput">Ime korisnika</label>
+          <input id="imeInput" type="text" placeholder="npr. Hasan H." />
+        </div>
+        <div>
+          <label for="emailInput">Email odgovorne osobe</label>
+          <input id="emailInput" type="email" placeholder="odgovorna@gmail.com" />
+        </div>
+        <div>
+          <label for="waInput">WhatsApp broj (samo cifre)</label>
+          <input id="waInput" type="text" placeholder="npr. 38761123456" />
+        </div>
+      </div>
+      <button id="addBtn" class="btn-save" type="button">Sačuvaj i napravi link</button>
+    </div>
+
+    <div class="card">
+      <h2>Sačuvani korisnici i njihovi linkovi</h2>
+      <div id="listEl">Nema još dodanih korisnika.</div>
+    </div>
+  </div>
+
+  <script>
+    // Zamijeni svojim stvarnim URL-om gdje se nalazi korisnički index.html
+    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbx7MHLLpHR7Xr-bxxbtXQD5SqJ1m_U0sod_RzmHjphL3b7r5W2tdroZ5Jgg0-7QtWr2nw/exec";
+    const STORAGE_KEY = "admin_panic_users_v1";
+
+    const kodInput = document.getElementById("kodInput");
+    const imeInput = document.getElementById("imeInput");
+    const emailInput = document.getElementById("emailInput");
+    const waInput = document.getElementById("waInput");
+    const addBtn = document.getElementById("addBtn");
+    const listEl = document.getElementById("listEl");
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+    }
+
+    function buildUserLink(u) {
+      const cleanBase = BASE_USER_URL.endsWith("/") ? BASE_USER_URL : BASE_USER_URL + "/";
+      const params = new URLSearchParams();
+      if (u.kod) params.set("kod", u.kod);
+      if (u.ime) params.set("ime", u.ime);
+      if (u.email) params.set("email", u.email);
+      if (u.wa) params.set("wa", u.wa);
+      return `${cleanBase}?${params.toString()}`;
+    }
+
+    function renderList() {
+      const users = getUsers();
+      if (!users.length) {
+        listEl.innerHTML = "Nema još dodanih korisnika.";
+        return;
+      }
+
+      listEl.innerHTML = "";
+      users.forEach((u, idx) => {
+        const link = buildUserLink(u);
+        const div = document.createElement("div");
+        div.className = "user-item";
+        div.innerHTML = `
+          <div class="user-title">${u.ime || "Bez imena"} ${u.kod ? `(Kod: ${u.kod})` : ""} — ${u.email || ""}</div>
+          <input class="link-box" type="text" readonly value="${link}" />
+          <div class="row-actions">
+            <button class="btn-sm btn-copy" type="button" data-copy="${link}">Kopiraj link</button>
+            <button class="btn-sm btn-del" type="button" data-del="${idx}">Obriši</button>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      listEl.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.getAttribute("data-copy"));
+          btn.textContent = "Kopirano!";
+          setTimeout(() => { btn.textContent = "Kopiraj link"; }, 1500);
+        });
+      });
+
+      listEl.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-del"));
+          const updated = getUsers().filter((_, index) => index !== i);
+          saveUsers(updated);
+          renderList();
+        });
+      });
+    }
+
+    addBtn.addEventListener("click", () => {
+      const kod = kodInput.value.trim();
+      const ime = imeInput.value.trim();
+      const email = emailInput.value.trim();
+      const wa = waInput.value.replace(/[^0-9]/g, "");
+
+      if (!ime && !kod) return;
+
+      const users = getUsers();
+      users.unshift({ kod, ime, email, wa });
+      saveUsers(users);
+
+      kodInput.value = "";
+      imeInput.value = "";
+      emailInput.value = "";
+      waInput.value = "";
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
