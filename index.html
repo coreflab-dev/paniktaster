@@ -27,6 +27,11 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       margin-bottom: 16px;
     }
+    .header a {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
     .header img {
       height: 40px;
       width: auto;
@@ -149,8 +154,8 @@
   </div>
 
   <script>
-    // Zamijeni svojim stvarnim URL-om gdje se nalazi korisnički index.html
-    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbx7MHLLpHR7Xr-bxxbtXQD5SqJ1m_U0sod_RzmHjphL3b7r5W2tdroZ5Jgg0-7QtWr2nw/exec";
+    // Zamijeni svojim stvarnim /exec URL-om iz Google Apps Script-a
+    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbywkOtilD01r4YMLsd7qfcYBollc8kYyzJps-mBhhuL_YpHqfq6RmKWMMS35bmfG8YNLA/exec";
     const STORAGE_KEY = "admin_panic_users_v1";
 
     const kodInput = document.getElementById("kodInput");
@@ -173,13 +178,18 @@
     }
 
     function buildUserLink(u) {
-      const cleanBase = BASE_USER_URL.endsWith("/") ? BASE_USER_URL : BASE_USER_URL + "/";
+      const cleanBase = BASE_USER_URL.trim();
       const params = new URLSearchParams();
       if (u.kod) params.set("kod", u.kod);
       if (u.ime) params.set("ime", u.ime);
       if (u.email) params.set("email", u.email);
       if (u.wa) params.set("wa", u.wa);
-      return `${cleanBase}?${params.toString()}`;
+
+      const query = params.toString();
+      if (!query) return cleanBase;
+
+      const separator = cleanBase.includes("?") ? "&" : "?";
+      return `${cleanBase}${separator}${query}`;
     }
 
     function renderList() {
