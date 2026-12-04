@@ -400,13 +400,12 @@
       <div class="brand-tag">PANIK TASTER</div>
     </header>
 
-    <!-- PROZOR 1: OPIS, VIZUELNI PRIKAZ, KORISTI I CIJENA -->
     <section id="infoView" class="view active card" aria-labelledby="mainHeading">
       <div class="info-split">
         <div>
           <h1 id="mainHeading">PANIK TASTER — Kada zatreba brza pomoć, jedan dodir znači mirnu glavu</h1>
           <p>
-            Kada roditelj, baka, djed ili neko ko živi sam osjeti slabost, vrtoglavicu ili mu zatreba brza pomoć,
+            Kada roditelj, majka, did ili neko ko živi sam osjeti slabost, vrtoglavicu ili mu zatreba brza pomoć,
             često nema vremena da traži kontakte ili objašnjava gdje je. <strong>PANIK TASTER</strong> koristi <strong>Google Script</strong>
             i daje jedno veliko dugme na telefonu koje šalje obavijest odgovornoj osobi sa vremenom i lokacijom (kada je uključena), uz brzu opciju za WhatsApp.
           </p>
@@ -439,23 +438,22 @@
         <aside class="preview-wrap" aria-label="Prikaz izgleda ekrana korisnika">
           <div class="preview-caption">Ovako izgleda ekran kod korisnika</div>
           <div class="phone-card">
-            <div class="mock-panic-btn">HITAN PROBLEM</div>
+            <div class="mock-panic-btn">PANIK TASTER</div>
             <div class="mock-guide">
               <div class="mock-guide-title">Kratko uputstvo:</div>
               <ol>
-                <li>Pritisnite crveno dugme <strong>HITAN PROBLEM</strong> kada trebate brzu pomoć.</li>
+                <li>Pritisnite crveno dugme <strong>PANIK TASTER</strong> kada zatreba brza pomoć.</li>
                 <li>Obavijest sa vremenom i lokacijom (ako je uključena) šalje se odgovornoj osobi.</li>
                 <li>Po želji možete kliknuti i na zeleno WhatsApp dugme kada se pojavi.</li>
               </ol>
               <div class="mock-guide-note">Obavještava kontakt osobu i ne zamjenjuje hitne službe.</div>
             </div>
-            <div class="mock-status">Pritisnite dugme samo u hitnom slučaju.</div>
+            <div class="mock-status">Pritisnite dugme kada zatreba brza pomoć.</div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- PROZOR 2: NARUDŽBA, OTKLJUČAVANJE I FORMA ZA KORISNIKE -->
     <section id="orderView" class="view card" aria-labelledby="orderHeading">
       <div class="top-action" style="margin-top:0; margin-bottom:14px;">
         <h1 id="orderHeading" style="margin:0; font-size:1.35rem;">Narudžba, kod i korisnici</h1>
@@ -552,10 +550,9 @@
   </div>
 
   <script>
-    // ZAMIJENI SVOJIM /exec LINKOM IZ GOOGLE APPS SCRIPT-A:
-    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbzMDGXVWYmNh4xCM6pNO60pNh9qfl3L0CBvzLq4Xg6rM30JZqNtO-CE2uO3jByaZKAN/exec";
-    const USERS_STORAGE_KEY = "admin_panic_users_v5";
-    const UNLOCK_STORAGE_KEY = "admin_panic_unlocked_v3";
+    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycbwTZ4D_PU7SeRn5goJ0wBvG9FM0NKpzwJ9CnY10NCeZ8-ef5uMpMah3VLDzKr-8jhf7/exec";
+    const USERS_STORAGE_KEY = "admin_panic_users_v6";
+    const UNLOCK_STORAGE_KEY = "admin_panic_unlocked_v4";
 
     const infoView = document.getElementById("infoView");
     const orderView = document.getElementById("orderView");
