@@ -313,6 +313,7 @@
       <div class="brand-tag">PANIK TASTER</div>
     </header>
 
+    <!-- KORISNIČKI REŽIM (kada link ima ?kod=... ili ?ime=... ili ?email=... ili ?wa=...) -->
     <section id="userPanicView" class="view" aria-label="PANIK TASTER korisnički ekran">
       <main class="phone-card">
         <div id="userMetaEl" class="user-meta">PANIK TASTER — Kada zatreba brza pomoć</div>
@@ -333,6 +334,7 @@
       </main>
     </section>
 
+    <!-- OPIS / INFO REŽIM -->
     <section id="infoView" class="view card" aria-labelledby="mainHeading">
       <div class="info-split">
         <div>
@@ -376,6 +378,7 @@
       </div>
     </section>
 
+    <!-- ADMIN / NARUDŽBA REŽIM -->
     <section id="orderView" class="view card" aria-labelledby="orderHeading">
       <div class="top-action" style="margin-top:0; margin-bottom:14px;">
         <h1 id="orderHeading" style="margin:0; font-size:1.35rem;">Narudžba, kod i korisnici</h1>
@@ -462,7 +465,10 @@
   </div>
 
   <script>
-    const SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbw19lrNL-o2NGBhFcb9-lNwYwW7-YiZOO4Y-BWvt_aZ1y2Gtkf8dJpsza4QPIEL_u8R/exec";
+    // 1. Tvoj Google Apps Script /exec link (pozadinski API za slanje maila i upis u sheet)
+    const SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbwdBYaJbW69CfwuS068np7my4xQ5L0sCTimodbfahpsFUzXws1JU5F9q0hYUfNULDcB/exec";
+
+    // 2. Osnovna adresa ovog index.html fajla na GitHub Pages-u
     const BASE_USER_URL = window.location.origin + window.location.pathname;
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -489,36 +495,18 @@
       infoView.classList.add("active");
     }
 
-    function getLocationFast() {
+    function getLocationText() {
       return new Promise((resolve) => {
         if (!navigator.geolocation) {
-          resolve("Lokacija nije podržana (GPS provjeriti na uređaju)");
+          resolve("Lokacija nije podržana na uređaju");
           return;
         }
-        let done = false;
-        const timer = setTimeout(() => {
-          if (!done) {
-            done = true;
-            resolve("GPS nije uključen ili kasni signal");
-          }
-        }, 1500);
-
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            if (!done) {
-              done = true;
-              clearTimeout(timer);
-              resolve("https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6));
-            }
+            resolve("https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6));
           },
-          () => {
-            if (!done) {
-              done = true;
-              clearTimeout(timer);
-              resolve("Lokacija nije uključena ili nije dozvoljena");
-            }
-          },
-          { timeout: 1400, enableHighAccuracy: false, maximumAge: 30000 }
+          () => resolve("Lokacija nije uključena ili nije dozvoljena"),
+          { timeout: 5000, enableHighAccuracy: true }
         );
       });
     }
@@ -537,10 +525,10 @@
     panicBtn?.addEventListener("click", async () => {
       panicBtn.disabled = true;
       waLinkEl.classList.remove("show");
-      statusEl.textContent = "Šaljem obavijest odmah...";
+      statusEl.textContent = "Šaljem obavijest odgovornoj osobi...";
 
+      const lokacija = await getLocationText();
       const vrijeme = formatNow();
-      const lokacija = await getLocationFast();
       const payload = {
         kod: USER_DATA.kod,
         ime: USER_DATA.ime || "Korisnik",
@@ -573,6 +561,7 @@
       }
     });
 
+    // Admin dio
     const USERS_STORAGE_KEY = "admin_panic_users_v7";
     const UNLOCK_STORAGE_KEY = "admin_panic_unlocked_v5";
 
