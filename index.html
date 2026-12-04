@@ -5,15 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PANIK TASTER — Kada zatreba brza pomoć</title>
   <meta name="description" content="Jednostavan PANIK TASTER na telefonu kada zatreba brza pomoć. Radi preko Google Scripta, otključavanje za 3 KM, novi korisnik 1 KM." />
-  <meta name="keywords" content="panik taster, brza pomoć, google script, starije osobe, porodica, sigurnost, xbon" />
-  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://coreflab-dev.github.io/coreflowlab/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="PANIK TASTER — Kada zatreba brza pomoć" />
-  <meta property="og:description" content="Jednostavan PANIK TASTER na telefonu kada zatreba brza pomoć. Radi preko Google Scripta, otključavanje za 3 KM, novi korisnik 1 KM." />
-  <meta property="og:image" content="https://i.ibb.co/6RKCBX1q/sl.jpg" />
-
   <style>
     * { box-sizing: border-box; }
     body {
@@ -54,14 +46,9 @@
       font-size: 0.95rem;
       font-weight: 700;
       color: #0f172a;
-      text-align: right;
     }
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-    }
+    .view { display: none; }
+    .view.active { display: block; }
     .card {
       background: #ffffff;
       padding: 22px;
@@ -75,33 +62,22 @@
       align-items: start;
     }
     @media (max-width: 700px) {
-      .info-split {
-        grid-template-columns: 1fr;
-      }
+      .info-split { grid-template-columns: 1fr; }
     }
     h1 {
       margin: 0 0 10px 0;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: #0f172a;
       line-height: 1.25;
     }
     h2 {
       margin: 16px 0 8px 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: #0f172a;
     }
-    p {
-      margin: 0 0 10px 0;
-      color: #334155;
-    }
-    ul {
-      margin: 0 0 14px 0;
-      padding-left: 20px;
-      color: #334155;
-    }
-    li {
-      margin-bottom: 6px;
-    }
+    p { margin: 0 0 10px 0; color: #334155; }
+    ul { margin: 0 0 14px 0; padding-left: 20px; color: #334155; }
+    li { margin-bottom: 6px; }
     .preview-wrap {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -110,74 +86,79 @@
       text-align: center;
     }
     .preview-caption {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #475569;
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
     .phone-card {
-      max-width: 300px;
+      width: 100%;
+      max-width: 380px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 14px;
-      border-radius: 18px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      border: 1px solid #f1f5f9;
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
       text-align: center;
     }
-    .mock-panic-btn {
+    .user-meta {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+    .panic-btn {
       width: 100%;
-      min-height: 140px;
-      border: 4px solid #fca5a5;
-      border-radius: 18px;
+      min-height: 170px;
+      border: 5px solid #fca5a5;
+      border-radius: 20px;
       background: #dc2626;
       color: #ffffff;
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      cursor: pointer;
       letter-spacing: 0.5px;
-      user-select: none;
     }
-    .mock-guide {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
+    .panic-btn:active { transform: scale(0.99); background: #b91c1c; }
+    .panic-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .guide-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       text-align: left;
-      font-size: 0.78rem;
-      line-height: 1.4;
+      font-size: 0.88rem;
+      line-height: 1.45;
       color: #334155;
     }
-    .mock-guide-title {
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .mock-guide ol {
-      margin: 0 0 6px 0;
-      padding-left: 16px;
-    }
-    .mock-guide li {
-      margin-bottom: 3px;
-    }
-    .mock-guide-note {
-      font-size: 0.72rem;
-      color: #64748b;
-    }
-    .mock-status {
-      margin-top: 10px;
-      padding: 9px 10px;
-      border-radius: 10px;
+    .guide-title { font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .guide-box ol { margin: 0 0 8px 0; padding-left: 18px; }
+    .guide-box li { margin-bottom: 4px; }
+    .guide-note { font-size: 0.8rem; color: #64748b; }
+    .status-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
       background: #f1f5f9;
       color: #334155;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
+    .wa-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .wa-btn.show { display: block; }
     .highlight-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -185,23 +166,9 @@
       padding: 14px;
       margin: 14px 0;
     }
-    .price-line {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #dc2626;
-      margin-bottom: 4px;
-    }
-    .slot-rule {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .meta-note {
-      font-size: 0.88rem;
-      color: #475569;
-      margin: 0;
-    }
+    .price-line { font-size: 1.08rem; font-weight: 800; color: #dc2626; margin-bottom: 4px; }
+    .slot-rule { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .meta-note { font-size: 0.88rem; color: #475569; margin: 0; }
     .notice-box {
       background: #fef2f2;
       border: 1px solid #fecaca;
@@ -229,9 +196,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary:hover {
-      background: #b91c1c;
-    }
     .btn-back {
       padding: 10px 15px;
       background: #e2e8f0;
@@ -242,9 +206,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-back:hover {
-      background: #cbd5e1;
-    }
     .unlock-box {
       padding: 16px;
       border-radius: 12px;
@@ -252,27 +213,16 @@
       border: 1px solid #e2e8f0;
       margin-bottom: 16px;
     }
-    .unlock-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      align-items: center;
-    }
+    .unlock-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
     .btn-mail {
-      display: inline-block;
       padding: 11px 16px;
       background: #0f172a;
       color: #ffffff;
-      text-decoration: none;
       border: none;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-    }
-    .btn-mail:hover {
-      background: #1e293b;
     }
     .btn-unlock {
       padding: 11px 16px;
@@ -284,22 +234,13 @@
       font-size: 0.95rem;
       cursor: pointer;
     }
-    .btn-unlock:hover {
-      background: #b91c1c;
-    }
     .unlock-grid, .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-top: 10px;
     }
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #0f172a;
-    }
+    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
     input {
       width: 100%;
       padding: 10px 12px;
@@ -308,19 +249,9 @@
       font-size: 1rem;
       background: #ffffff;
     }
-    .msg-err {
-      margin-top: 8px;
-      color: #991b1b;
-      font-weight: 700;
-      font-size: 0.9rem;
-      min-height: 18px;
-    }
-    #formSection {
-      display: none;
-    }
-    #formSection.open {
-      display: block;
-    }
+    .msg-err { margin-top: 8px; color: #991b1b; font-weight: 700; font-size: 0.9rem; min-height: 18px; }
+    #formSection { display: none; }
+    #formSection.open { display: block; }
     .limit-bar {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -349,10 +280,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-save:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
     .user-item {
       border: 1px solid #e2e8f0;
       border-radius: 12px;
@@ -360,11 +288,7 @@
       margin-bottom: 10px;
       background: #f8fafc;
     }
-    .user-title {
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #0f172a;
-    }
+    .user-title { font-weight: 700; margin-bottom: 6px; color: #0f172a; }
     .link-box {
       width: 100%;
       padding: 8px 10px;
@@ -374,19 +298,8 @@
       font-size: 0.9rem;
       margin-bottom: 8px;
     }
-    .row-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-sm {
-      padding: 7px 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm { padding: 7px 12px; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
     .btn-copy { background: #2563eb; color: #fff; }
     .btn-del { background: #dc2626; color: #fff; }
   </style>
@@ -400,60 +313,72 @@
       <div class="brand-tag">PANIK TASTER</div>
     </header>
 
-    <section id="infoView" class="view active card" aria-labelledby="mainHeading">
+    <!-- KORISNIČKI REŽIM (kada link ima ?kod=... ili ?ime=... ili ?email=... ili ?wa=...) -->
+    <section id="userPanicView" class="view" aria-label="PANIK TASTER korisnički ekran">
+      <main class="phone-card">
+        <div id="userMetaEl" class="user-meta">PANIK TASTER — Kada zatreba brza pomoć</div>
+        <button id="panicBtn" class="panic-btn" type="button">PANIK TASTER</button>
+
+        <div class="guide-box">
+          <div class="guide-title">Kratko uputstvo:</div>
+          <ol>
+            <li>Pritisnite crveno dugme <strong>PANIK TASTER</strong> kada zatreba brza pomoć.</li>
+            <li>Obavijest sa vremenom i lokacijom (ako je uključena) šalje se odgovornoj osobi.</li>
+            <li>Po želji možete kliknuti i na zeleno WhatsApp dugme kada se pojavi.</li>
+          </ol>
+          <div class="guide-note">Obavještava kontakt osobu i ne zamjenjuje hitne službe.</div>
+        </div>
+
+        <div id="statusEl" class="status-box">Pritisnite dugme kada zatreba brza pomoć.</div>
+        <a id="waLinkEl" class="wa-btn" href="#" target="_blank" rel="noopener">Pošalji obavijest na WhatsApp</a>
+      </main>
+    </section>
+
+    <!-- OPIS / INFO REŽIM -->
+    <section id="infoView" class="view card" aria-labelledby="mainHeading">
       <div class="info-split">
         <div>
           <h1 id="mainHeading">PANIK TASTER — Kada zatreba brza pomoć, jedan dodir znači mirnu glavu</h1>
           <p>
-            Kada roditelj, majka, did ili neko ko živi sam osjeti slabost, vrtoglavicu ili mu zatreba brza pomoć,
-            često nema vremena da traži kontakte ili objašnjava gdje je. <strong>PANIK TASTER</strong> koristi <strong>Google Script</strong>
-            i daje jedno veliko dugme na telefonu koje šalje obavijest odgovornoj osobi sa vremenom i lokacijom (kada je uključena), uz brzu opciju za WhatsApp.
+            Kada roditelj, baka, djed ili neko ko živi sam osjeti slabost, vrtoglavicu ili mu zatreba brza pomoć,
+            <strong>PANIK TASTER</strong> daje jedno veliko dugme na telefonu koje šalje obavijest odgovornoj osobi sa vremenom i lokacijom (kada je uključena), uz brzu opciju za WhatsApp.
           </p>
-
-          <h2>Za koga je dobro i čemu služi</h2>
           <ul>
             <li><strong>Mirniji san za porodicu:</strong> Brz signal kontakt osobi kada zatreba brza pomoć.</li>
-            <li><strong>Jednostavno za starije osobe:</strong> Veliko dugme i vibracija bez komplikovanih menija.</li>
+            <li><strong>Jednostavno za starije osobe:</strong> Veliko dugme bez komplikovanih menija.</li>
             <li><strong>Za sebe ili blisku osobu:</strong> Napravite poseban link i postavite ga na ekran telefona.</li>
-            <li><strong>Za samostalni rad i teren:</strong> Korisno i za osobe koje borave same ili rade u manjim timovima.</li>
           </ul>
-
           <div class="highlight-box">
             <div class="price-line">Otključavanje: 3 KM — cijena je ništa koliko može pomoći</div>
             <div class="slot-rule">Jedan korisnik uključen u otključavanje, svaki novi korisnik je 1 KM.</div>
-            <p class="meta-note">
-              Jednokratan trošak • Koristi Google Script • Klijent sebi obezbjeđuje vlastiti domen ili hosting po želji.
-            </p>
+            <p class="meta-note">Jednokratan trošak • Radi preko Google Scripta • Klijent sebi obezbjeđuje vlastiti domen ili hosting po želji.</p>
           </div>
-
           <div class="notice-box">
             <strong>Napomena:</strong> Rješenje služi za brzu obavijest određenoj kontakt osobi i ne zamjenjuje hitne službe.
           </div>
-
           <div class="top-action">
             <button id="goOrderBtn" class="btn-primary" type="button">Narudžba i otključavanje</button>
           </div>
         </div>
 
-        <aside class="preview-wrap" aria-label="Prikaz izgleda ekrana korisnika">
+        <aside class="preview-wrap">
           <div class="preview-caption">Ovako izgleda ekran kod korisnika</div>
-          <div class="phone-card">
-            <div class="mock-panic-btn">PANIK TASTER</div>
-            <div class="mock-guide">
-              <div class="mock-guide-title">Kratko uputstvo:</div>
-              <ol>
+          <div class="phone-card" style="max-width:300px; padding:14px;">
+            <div class="panic-btn" style="min-height:135px; font-size:1.4rem; display:flex; align-items:center; justify-content:center;">PANIK TASTER</div>
+            <div class="guide-box" style="font-size:0.78rem;">
+              <div class="guide-title">Kratko uputstvo:</div>
+              <ol style="margin-bottom:6px;">
                 <li>Pritisnite crveno dugme <strong>PANIK TASTER</strong> kada zatreba brza pomoć.</li>
-                <li>Obavijest sa vremenom i lokacijom (ako je uključena) šalje se odgovornoj osobi.</li>
-                <li>Po želji možete kliknuti i na zeleno WhatsApp dugme kada se pojavi.</li>
+                <li>Obavijest sa vremenom i lokacijom šalje se odgovornoj osobi.</li>
               </ol>
-              <div class="mock-guide-note">Obavještava kontakt osobu i ne zamjenjuje hitne službe.</div>
+              <div class="guide-note" style="font-size:0.72rem;">Ne zamjenjuje hitne službe.</div>
             </div>
-            <div class="mock-status">Pritisnite dugme kada zatreba brza pomoć.</div>
           </div>
         </aside>
       </div>
     </section>
 
+    <!-- ADMIN / NARUDŽBA REŽIM -->
     <section id="orderView" class="view card" aria-labelledby="orderHeading">
       <div class="top-action" style="margin-top:0; margin-bottom:14px;">
         <h1 id="orderHeading" style="margin:0; font-size:1.35rem;">Narudžba, kod i korisnici</h1>
@@ -463,13 +388,11 @@
       <div id="unlockSection" class="unlock-box">
         <strong>Otključavanje (3 KM preko xBona — uključen 1 korisnik, svaki novi korisnik je 1 KM):</strong>
         <p style="margin-top:6px;">
-          Uplatite <strong>3 KM</strong> preko <strong>xBona</strong>, kliknite <strong>Zatraži kod</strong> da otvorite mail prema <strong>core.f.lab@gmail.com</strong> i pošaljite svoj email i <strong>kod bona</strong>. Kada dobijete kod, unesite ga ispod.
+          Uplatite <strong>3 KM</strong> preko <strong>xBona</strong>, kliknite <strong>Zatraži kod</strong> da otvorite mail prema <strong>core.f.lab@gmail.com</strong> i pošaljite svoj email i <strong>kod bona</strong>.
         </p>
-
         <div class="unlock-actions">
           <button id="requestCodeMailBtn" class="btn-mail" type="button">Zatraži kod (core.f.lab@gmail.com)</button>
         </div>
-
         <div class="unlock-grid">
           <div>
             <label for="buyerEmailInput">Vaš email</label>
@@ -480,7 +403,6 @@
             <input id="unlockCodeInput" type="text" placeholder="Unesite dobijeni kod" />
           </div>
         </div>
-
         <div class="unlock-actions">
           <button id="unlockBtn" class="btn-unlock" type="button">Otključaj (3 KM)</button>
         </div>
@@ -488,10 +410,7 @@
       </div>
 
       <div id="formSection">
-        <p>
-          <strong>Jedan korisnik uključen u otključavanje, svaki novi korisnik je 1 KM.</strong> Kada otvorite link na telefonu, dodajte ga na ekran kao <strong>Install as app</strong> ili <strong>Shortcut</strong> pod nazivom <strong>PANIK TASTER</strong>.
-        </p>
-
+        <p><strong>Jedan korisnik uključen u otključavanje, svaki novi korisnik je 1 KM.</strong></p>
         <div id="limitBarEl" class="limit-bar"></div>
 
         <div class="grid">
@@ -512,14 +431,10 @@
             <input id="waInput" type="text" placeholder="npr. 38761123456" />
           </div>
         </div>
-
         <button id="addBtn" class="btn-save" type="button">Sačuvaj i napravi link</button>
 
         <div class="extra-box">
           <strong>Novi korisnici (1 KM po novom korisniku):</strong>
-          <p style="margin-top:6px;">
-            Uplatite <strong>1 KM po novom korisniku</strong> preko <strong>xBona</strong>, kliknite <strong>Zatraži kod za nove korisnike</strong> da otvorite mail prema <strong>core.f.lab@gmail.com</strong> i pošaljite svoj email i <strong>kod bona</strong>.
-          </p>
           <div class="grid">
             <div>
               <label for="extraCountInput">Broj novih korisnika</label>
@@ -550,28 +465,114 @@
   </div>
 
   <script>
-    const BASE_USER_URL = "https://script.google.com/macros/s/AKfycby7lFgeKhizpXTM11HK78_8gitYC0WmAjzjihSJO9V2E6XdLaXaPZ8rE3cYAuIyvyGY/exec";
-    const USERS_STORAGE_KEY = "admin_panic_users_v6";
-    const UNLOCK_STORAGE_KEY = "admin_panic_unlocked_v4";
+    // 1. Tvoj Google Apps Script /exec link (pozadinski API za slanje maila i upis u sheet)
+    const SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycby7lFgeKhizpXTM11HK78_8gitYC0WmAjzjihSJO9V2E6XdLaXaPZ8rE3cYAuIyvyGY/exec";
 
+    // 2. Osnovna adresa ovog index.html fajla na GitHub Pages-u
+    const BASE_USER_URL = window.location.origin + window.location.pathname;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const USER_DATA = {
+      kod: (urlParams.get("kod") || "").trim(),
+      ime: (urlParams.get("ime") || "").trim(),
+      email: (urlParams.get("email") || "").trim(),
+      wa: (urlParams.get("wa") || "").replace(/[^0-9]/g, "")
+    };
+
+    const hasUserParams = Boolean(USER_DATA.kod || USER_DATA.ime || USER_DATA.email || USER_DATA.wa);
+
+    const userPanicView = document.getElementById("userPanicView");
     const infoView = document.getElementById("infoView");
     const orderView = document.getElementById("orderView");
-    const goOrderBtn = document.getElementById("goOrderBtn");
-    const backInfoBtn = document.getElementById("backInfoBtn");
 
-    function showView(viewName) {
-      if (viewName === "order") {
-        infoView.classList.remove("active");
-        orderView.classList.add("active");
-      } else {
-        orderView.classList.remove("active");
-        infoView.classList.add("active");
-      }
-      window.scrollTo({ top: 0, behavior: "instant" });
+    if (hasUserParams) {
+      userPanicView.classList.add("active");
+      const userMetaEl = document.getElementById("userMetaEl");
+      userMetaEl.textContent =
+        "Korisnik: " + (USER_DATA.ime || "Korisnik") +
+        (USER_DATA.kod ? " (Kod: " + USER_DATA.kod + ")" : "");
+    } else {
+      infoView.classList.add("active");
     }
 
-    goOrderBtn.addEventListener("click", () => showView("order"));
-    backInfoBtn.addEventListener("click", () => showView("info"));
+    function getLocationText() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve("Lokacija nije podržana na uređaju");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            resolve("https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6));
+          },
+          () => resolve("Lokacija nije uključena ili nije dozvoljena"),
+          { timeout: 5000, enableHighAccuracy: true }
+        );
+      });
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + " " +
+             pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    }
+
+    const panicBtn = document.getElementById("panicBtn");
+    const statusEl = document.getElementById("statusEl");
+    const waLinkEl = document.getElementById("waLinkEl");
+
+    panicBtn?.addEventListener("click", async () => {
+      panicBtn.disabled = true;
+      waLinkEl.classList.remove("show");
+      statusEl.textContent = "Šaljem obavijest odgovornoj osobi...";
+
+      const lokacija = await getLocationText();
+      const vrijeme = formatNow();
+      const payload = {
+        kod: USER_DATA.kod,
+        ime: USER_DATA.ime || "Korisnik",
+        email: USER_DATA.email,
+        wa: USER_DATA.wa,
+        lokacija: lokacija,
+        napomena: "Potrebna brza pomoć"
+      };
+
+      try {
+        await fetch(SCRIPT_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "Obavijest poslana (" + vrijeme + ").";
+        if (USER_DATA.wa) {
+          const msgText =
+            "PANIK TASTER: " + (USER_DATA.ime || "Korisnik") +
+            (USER_DATA.kod ? " (" + USER_DATA.kod + ")" : "") +
+            " — " + vrijeme + " | " + lokacija;
+          waLinkEl.href = "https://wa.me/" + USER_DATA.wa + "?text=" + encodeURIComponent(msgText);
+          waLinkEl.classList.add("show");
+        }
+      } catch (e) {
+        statusEl.textContent = "Greška sa internet vezom. Pokušajte ponovo.";
+      } finally {
+        panicBtn.disabled = false;
+      }
+    });
+
+    // Admin dio
+    const USERS_STORAGE_KEY = "admin_panic_users_v7";
+    const UNLOCK_STORAGE_KEY = "admin_panic_unlocked_v5";
+
+    document.getElementById("goOrderBtn")?.addEventListener("click", () => {
+      infoView.classList.remove("active");
+      orderView.classList.add("active");
+    });
+    document.getElementById("backInfoBtn")?.addEventListener("click", () => {
+      orderView.classList.remove("active");
+      infoView.classList.add("active");
+    });
 
     function hashString(str) {
       let hash = 2166136261;
@@ -584,15 +585,13 @@
 
     function expectedBaseCodeForEmail(email) {
       const clean = String(email || "").trim().toLowerCase();
-      const num = (hashString(clean) % 900000) + 100000;
-      return "CF-" + num;
+      return "CF-" + ((hashString(clean) % 900000) + 100000);
     }
 
     function expectedExtraCode(email, extraCount) {
       const clean = String(email || "").trim().toLowerCase();
       const countNum = Math.max(1, parseInt(extraCount, 10) || 1);
-      const num = (hashString(clean + "|EXTRA|" + countNum) % 900000) + 100000;
-      return "CF" + countNum + "-" + num;
+      return "CF" + countNum + "-" + ((hashString(clean + "|EXTRA|" + countNum) % 900000) + 100000);
     }
 
     const buyerEmailInput = document.getElementById("buyerEmailInput");
@@ -602,7 +601,6 @@
     const unlockSection = document.getElementById("unlockSection");
     const formSection = document.getElementById("formSection");
     const requestCodeMailBtn = document.getElementById("requestCodeMailBtn");
-
     const limitBarEl = document.getElementById("limitBarEl");
     const kodInput = document.getElementById("kodInput");
     const imeInput = document.getElementById("imeInput");
@@ -610,7 +608,6 @@
     const waInput = document.getElementById("waInput");
     const addBtn = document.getElementById("addBtn");
     const listEl = document.getElementById("listEl");
-
     const extraCountInput = document.getElementById("extraCountInput");
     const extraCodeInput = document.getElementById("extraCodeInput");
     const addSlotsBtn = document.getElementById("addSlotsBtn");
@@ -618,7 +615,6 @@
     const extraMsg = document.getElementById("extraMsg");
 
     let unlockState = { unlocked: false, email: "", maxUsers: 1 };
-
     try {
       const savedUnlock = JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "null");
       if (savedUnlock && savedUnlock.unlocked) {
@@ -631,139 +627,8 @@
     } catch (e) {}
 
     function saveUnlockState() {
-      try {
-        localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(unlockState));
-      } catch (e) {}
+      try { localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(unlockState)); } catch (e) {}
     }
-
-    function openMail(url, fallbackText) {
-      try {
-        const win = window.open(url, "_blank", "noopener,noreferrer");
-        if (!win) {
-          window.location.href = url;
-        }
-      } catch (e) {
-        window.location.href = url;
-      }
-      if (fallbackText) {
-        extraMsg.textContent = fallbackText;
-      }
-    }
-
-    function buildBaseMailUrl() {
-      const em = encodeURIComponent(buyerEmailInput.value.trim());
-      return (
-        "mailto:core.f.lab@gmail.com?subject=" +
-        encodeURIComponent("Zahtjev za kod - PANIK TASTER (3 KM)") +
-        "&body=" +
-        encodeURIComponent("Zdravo, uplaćeno je 3 KM preko xBona za PANIK TASTER. Moj email za kod je: ") +
-        em +
-        encodeURIComponent(" | Kod bona: ")
-      );
-    }
-
-    function buildExtraMailUrl() {
-      const count = Math.max(1, parseInt(extraCountInput.value, 10) || 1);
-      const totalKm = count * 1;
-      const em = encodeURIComponent(unlockState.email || buyerEmailInput.value.trim());
-      return (
-        "mailto:core.f.lab@gmail.com?subject=" +
-        encodeURIComponent("Zahtjev za kod za nove korisnike (" + count + " x 1 KM = " + totalKm + " KM) - PANIK TASTER") +
-        "&body=" +
-        encodeURIComponent("Zdravo, uplaćeno je " + totalKm + " KM preko xBona za " + count + " novih korisnika (PANIK TASTER). Moj email za kod je: ") +
-        em +
-        encodeURIComponent(" | Kod bona: ")
-      );
-    }
-
-    function refreshLimitUi() {
-      const users = getUsers();
-      const used = users.length;
-      const max = unlockState.maxUsers;
-      limitBarEl.textContent =
-        "Iskorišteno korisnika: " + used + " / " + max +
-        " (1 korisnik uključen u otključavanje, svaki novi korisnik je 1 KM)";
-      addBtn.disabled = used >= max;
-      addBtn.textContent = used >= max
-        ? "Dostignut limit korisnika (novi korisnik je 1 KM)"
-        : "Sačuvaj i napravi link";
-    }
-
-    function showFormUnlocked() {
-      formSection.classList.add("open");
-      unlockSection.style.display = "none";
-      refreshLimitUi();
-    }
-
-    if (unlockState.unlocked) {
-      formSection.classList.add("open");
-      unlockSection.style.display = "none";
-      refreshLimitUi();
-    }
-
-    requestCodeMailBtn.addEventListener("click", () => {
-      openMail(buildBaseMailUrl(), "");
-    });
-
-    unlockBtn.addEventListener("click", () => {
-      const em = buyerEmailInput.value.trim().toLowerCase();
-      const enteredCode = unlockCodeInput.value.trim().toUpperCase();
-
-      if (!em || !em.includes("@")) {
-        unlockMsg.textContent = "Unesite ispravan email na koji ste zatražili kod.";
-        return;
-      }
-      if (!enteredCode) {
-        unlockMsg.textContent = "Unesite kod koji ste dobili nakon uplate preko xBona.";
-        return;
-      }
-
-      const validCode = expectedBaseCodeForEmail(em).toUpperCase();
-      if (enteredCode !== validCode) {
-        unlockMsg.textContent = "Kod ne odgovara unesenom emailu. Provjerite kod ili pišite na core.f.lab@gmail.com.";
-        return;
-      }
-
-      unlockMsg.textContent = "";
-      unlockState = { unlocked: true, email: em, maxUsers: Math.max(1, unlockState.maxUsers || 1) };
-      saveUnlockState();
-      showFormUnlocked();
-    });
-
-    requestExtraMailBtn.addEventListener("click", () => {
-      const count = Math.max(1, parseInt(extraCountInput.value, 10) || 1);
-      openMail(
-        buildExtraMailUrl(),
-        "Pokrenut mail za core.f.lab@gmail.com (" + count + " x 1 KM = " + count + " KM). Ako se prozor nije otvorio, pošaljite email i kod bona na core.f.lab@gmail.com."
-      );
-    });
-
-    addSlotsBtn.addEventListener("click", () => {
-      const count = Math.max(1, parseInt(extraCountInput.value, 10) || 1);
-      const enteredExtra = extraCodeInput.value.trim().toUpperCase();
-      const baseEmail = unlockState.email || buyerEmailInput.value.trim().toLowerCase();
-
-      if (!baseEmail) {
-        extraMsg.textContent = "Nedostaje email naloga.";
-        return;
-      }
-      if (!enteredExtra) {
-        extraMsg.textContent = "Unesite kod za nove korisnike koji ste dobili nakon uplate (1 KM po korisniku).";
-        return;
-      }
-
-      const validExtra = expectedExtraCode(baseEmail, count).toUpperCase();
-      if (enteredExtra !== validExtra) {
-        extraMsg.textContent = "Kod za nove korisnike ne odgovara. Provjerite broj korisnika i kod ili pišite na core.f.lab@gmail.com.";
-        return;
-      }
-
-      extraMsg.textContent = "";
-      unlockState.maxUsers += count;
-      saveUnlockState();
-      extraCodeInput.value = "";
-      refreshLimitUi();
-    });
 
     function getUsers() {
       try { return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "[]"); }
@@ -774,18 +639,73 @@
       localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
     }
 
+    function refreshLimitUi() {
+      const used = getUsers().length;
+      const max = unlockState.maxUsers;
+      limitBarEl.textContent = "Iskorišteno korisnika: " + used + " / " + max + " (1 korisnik uključen u otključavanje, svaki novi korisnik je 1 KM)";
+      addBtn.disabled = used >= max;
+      addBtn.textContent = used >= max ? "Dostignut limit korisnika (novi korisnik je 1 KM)" : "Sačuvaj i napravi link";
+    }
+
+    function showFormUnlocked() {
+      formSection.classList.add("open");
+      unlockSection.style.display = "none";
+      refreshLimitUi();
+    }
+
+    if (unlockState.unlocked) showFormUnlocked();
+
+    requestCodeMailBtn?.addEventListener("click", () => {
+      const em = encodeURIComponent(buyerEmailInput.value.trim());
+      const url = "mailto:core.f.lab@gmail.com?subject=" + encodeURIComponent("Zahtjev za kod - PANIK TASTER (3 KM)") +
+        "&body=" + encodeURIComponent("Zdravo, uplaćeno je 3 KM preko xBona za PANIK TASTER. Moj email za kod je: ") + em + encodeURIComponent(" | Kod bona: ");
+      window.open(url, "_blank", "noopener,noreferrer") || (window.location.href = url);
+    });
+
+    unlockBtn?.addEventListener("click", () => {
+      const em = buyerEmailInput.value.trim().toLowerCase();
+      const enteredCode = unlockCodeInput.value.trim().toUpperCase();
+      if (!em || !em.includes("@")) { unlockMsg.textContent = "Unesite ispravan email."; return; }
+      if (enteredCode !== expectedBaseCodeForEmail(em).toUpperCase()) {
+        unlockMsg.textContent = "Kod ne odgovara unesenom emailu.";
+        return;
+      }
+      unlockMsg.textContent = "";
+      unlockState = { unlocked: true, email: em, maxUsers: Math.max(1, unlockState.maxUsers || 1) };
+      saveUnlockState();
+      showFormUnlocked();
+    });
+
+    requestExtraMailBtn?.addEventListener("click", () => {
+      const count = Math.max(1, parseInt(extraCountInput.value, 10) || 1);
+      const em = encodeURIComponent(unlockState.email || buyerEmailInput.value.trim());
+      const url = "mailto:core.f.lab@gmail.com?subject=" + encodeURIComponent("Zahtjev za kod za nove korisnike (" + count + " x 1 KM = " + count + " KM)") +
+        "&body=" + encodeURIComponent("Zdravo, uplaćeno je " + count + " KM preko xBona za " + count + " novih korisnika. Moj email za kod je: ") + em + encodeURIComponent(" | Kod bona: ");
+      window.open(url, "_blank", "noopener,noreferrer") || (window.location.href = url);
+    });
+
+    addSlotsBtn?.addEventListener("click", () => {
+      const count = Math.max(1, parseInt(extraCountInput.value, 10) || 1);
+      const enteredExtra = extraCodeInput.value.trim().toUpperCase();
+      const baseEmail = unlockState.email || buyerEmailInput.value.trim().toLowerCase();
+      if (enteredExtra !== expectedExtraCode(baseEmail, count).toUpperCase()) {
+        extraMsg.textContent = "Kod za nove korisnike ne odgovara.";
+        return;
+      }
+      extraMsg.textContent = "";
+      unlockState.maxUsers += count;
+      saveUnlockState();
+      extraCodeInput.value = "";
+      refreshLimitUi();
+    });
+
     function buildUserLink(u) {
-      const cleanBase = BASE_USER_URL.trim();
       const params = new URLSearchParams();
       if (u.kod) params.set("kod", u.kod);
       if (u.ime) params.set("ime", u.ime);
       if (u.email) params.set("email", u.email);
       if (u.wa) params.set("wa", u.wa);
-
-      const query = params.toString();
-      if (!query) return cleanBase;
-      const sep = cleanBase.includes("?") ? "&" : "?";
-      return `${cleanBase}${sep}${query}`;
+      return `${BASE_USER_URL}?${params.toString()}`;
     }
 
     function renderList() {
@@ -794,7 +714,6 @@
         listEl.innerHTML = "Nema još dodanih korisnika.";
         return;
       }
-
       listEl.innerHTML = "";
       users.forEach((u, idx) => {
         const link = buildUserLink(u);
@@ -829,23 +748,16 @@
       });
     }
 
-    addBtn.addEventListener("click", () => {
+    addBtn?.addEventListener("click", () => {
       const users = getUsers();
-      if (users.length >= unlockState.maxUsers) {
-        refreshLimitUi();
-        return;
-      }
-
+      if (users.length >= unlockState.maxUsers) { refreshLimitUi(); return; }
       const kod = kodInput.value.trim();
       const ime = imeInput.value.trim();
       const email = emailInput.value.trim();
       const wa = waInput.value.replace(/[^0-9]/g, "");
-
       if (!ime && !kod) return;
-
       users.unshift({ kod, ime, email, wa });
       saveUsers(users);
-
       kodInput.value = "";
       imeInput.value = "";
       emailInput.value = "";
